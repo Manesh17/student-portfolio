@@ -1,0 +1,40 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Edit portfolio</title>
+<style>body{background:#060910;color:#eee;font:16px/1.5 system-ui;margin:40px auto;width:min(620px,90%)}h1,label{color:#67ffdf}input,textarea,button{box-sizing:border-box;width:100%;display:block;padding:12px;background:#101726;color:white;border:1px solid #384664;border-radius:8px;font:inherit;margin:5px 0 18px}button{background:#67ffdf;color:#060910;font-weight:bold;cursor:pointer}button:disabled{opacity:.35}</style>
+<h1>Edit your portfolio</h1><p>Open your portfolio’s index.html below. Edit the details, then download the updated page. Replace index.html in your portfolio folder with the downloaded file. Your information stays on this device.</p>
+<input aria-label="Open portfolio" type=file accept=".html"><form><div></div><button disabled>Download updated index.html</button></form><output></output>
+<script>
+const file=document.querySelector('input'),form=document.querySelector('form'),fields=document.querySelector('div'),out=document.querySelector('output')
+let doc,links=[]
+file.onchange=async()=>{
+ form.lastElementChild.disabled=true;fields.replaceChildren();links=[];out.textContent=''
+ if(!file.files.length)return
+ doc=new DOMParser().parseFromString(await file.files[0].text(),'text/html')
+ if(!doc.querySelector('#about dd')){out.textContent='Choose the index.html that came with this editor.';return}
+ function add(title,selector,optional=false){
+ const el=doc.querySelector(selector),label=document.createElement('label'),input=document.createElement(el.tagName==='P'?'textarea':'input')
+ input.rows=5;input.value=el.textContent.trim();input.required=!optional
+ label.append(title,input);fields.append(label);links.push([el,input])
+ }
+ add('Display name','h1 span');add('Status','#home small');add('Introduction','#home p');add('About me','#about p')
+ ;['Course','University (optional)','Year or semester (optional)','Interests'].forEach((n,i)=>add(n,'dl div:nth-child('+(i+1)+') dd',i===1||i===2))
+ doc.querySelector('dl div:nth-child(3) dt').textContent='Year / semester'
+ for(let i=1;i<=3;i++){
+ let el=doc.querySelector('#skills .grid div:nth-child('+i+')'),heading=el.firstElementChild
+ if(!el.querySelector('span')){let span=doc.createElement('span');span.textContent=el.lastChild.textContent;el.lastChild.replaceWith(span)}
+ add(heading.textContent,'#skills .grid div:nth-child('+i+') span')
+ }
+ form.lastElementChild.disabled=false
+}
+form.onsubmit=e=>{
+ e.preventDefault()
+ for(const [el,input] of links){
+ let value=input.value.trim()
+ if(el.tagName==='SMALL')el.replaceChildren(doc.createElement('i'),' '+value)
+ else el.textContent=value
+ if(el.tagName==='DD'){el.parentNode.hidden=!value;el.parentNode.style.display=value?'':'none'}
+ }
+ const name=links[0][1].value.trim()
+ doc.title=name+' | Portfolio';doc.querySelector('.logo').lastChild.textContent=name;doc.querySelector('footer').firstChild.textContent='© '+name
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.documentElement.outerHTML],{type:'text/html'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+</script></html>
