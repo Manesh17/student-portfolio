@@ -17,11 +17,12 @@ export async function handle(req,db,page,inbox){
     headers:{'Content-Type':'application/json',Accept:'application/json',Origin:origin,Referer:origin+'/'},
     body:JSON.stringify({name,email,message,_subject:'New student portfolio message',_captcha:'false',_url:origin+'/'})
    })
-   const result=await res.json()
+   const result=await res.json().catch(()=>({}))
+   if(/activat|confirm your email/i.test(String(result.message)))return Response.json({notification:'activation'},{status:201})
    if(res.ok && String(result.success)==='true')return Response.json({notification:'accepted'},{status:201})
-   console.warn('Mail relay did not confirm delivery',res.status)
+   return Response.json({notification:res.ok?'unconfirmed':'http-'+res.status},{status:201})
   }catch{console.warn('Mail relay unavailable')}
-  return Response.json({notification:'unconfirmed'},{status:201})
+  return Response.json({notification:'unavailable'},{status:201})
  }
  return new Response(null,{status:201})
 }
