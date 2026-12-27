@@ -1,0 +1,95 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Manesh Gowda | Portfolio</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:25px}body{margin:auto;background:#faf8ee;color:#21213b;font:17px/1.6 Arial,sans-serif}main,header,footer{width:min(1120px,90%);margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:22px}header{padding:25px 0;border-bottom:2px solid}a,button{color:inherit;text-decoration:none;font:bold 15px monospace;cursor:pointer}nav{gap:34px}nav a:hover,footer a:hover{color:#6541ca}.logo{font:bold 21px monospace;letter-spacing:-1px}.logo b{background:#bdaaff;border:2px solid;border-radius:7px;padding:5px;margin-right:8px}.btn,button{display:inline-block;border:2px solid #21213b;border-radius:8px;padding:13px 20px;box-shadow:4px 4px #21213b;background:#baa6ff}.btn:hover,button:hover{transform:translate(2px,2px);box-shadow:2px 2px #21213b}.secondary{background:#fffdf6;margin-left:14px}section{padding:65px 0;border-bottom:2px solid}#home,#contact{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}#home{padding:85px 0}h1,h2,h3,p{margin:0 0 20px}h1{font-size:clamp(55px,6.3vw,89px);letter-spacing:-.065em;line-height:1.02;margin:24px 0}h1 span{color:#7353cd}h2{font-size:42px;letter-spacing:-2px;line-height:1.2}h3{font-size:23px;line-height:1.25;margin-bottom:10px}p{color:#515166;max-width:490px}#home p{font-size:19px;margin-bottom:32px}small,label{font:bold 14px monospace}i{display:inline-block;width:11px;height:11px;background:#78d596;border:2px solid;border-radius:50%}figure,article,dialog{margin:0;background:#fffdf6;border:2px solid;border-radius:12px;overflow:hidden;box-shadow:6px 6px #21213b}figcaption{background:#d8cbff;border-bottom:2px solid;display:flex;align-items:center;justify-content:space-between;padding:9px 14px;font:bold 14px monospace}canvas{display:block;width:100%;image-rendering:pixelated}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}article div{padding:22px}.art{height:170px;display:grid;place-items:center;border-bottom:2px solid;background:#d6ccff}.art svg{width:115px;filter:drop-shadow(5px 6px #21213b)}article:nth-child(2) .art{background:#ffcdac}article:nth-child(3) .art{background:#b6e7d3}article button{background:none;border:0;box-shadow:none;text-decoration:underline;padding:0}dialog{margin:auto;padding:30px;width:min(450px,90%);color:inherit}dialog::backdrop{background:#17162d99}input,textarea{display:block;width:100%;padding:12px;font:16px Arial;background:white;border:2px solid;border-radius:6px;margin:6px 0 14px}footer{padding:28px 0}output{display:block;margin-top:12px}h2 b{color:#7955d5}#skills strong{display:block;font: bold 18px monospace;margin-bottom:10px}
+@media(max-width:800px){#home,#contact,.grid{grid-template-columns:1fr;gap:35px}#home,section{padding:45px 0}header{flex-wrap:wrap;gap:18px}nav{width:100%;gap:8px}h2{font-size:34px}.btn{padding:12px}.secondary{margin-left:7px}}
+
+body{background:radial-gradient(ellipse at 80% 15%,#101939 0,transparent 37%),#060910;color:#eef5ff}
+header,section{border:0;border-bottom:1px solid #273044}
+.logo b,.btn,button{background:#67ffdf;color:#051018;border:1px solid #67ffdf;box-shadow:none;border-radius:5px}
+.logo b{background:none;color:#67ffdf;border:0}
+nav a:hover,footer a:hover,h2 b,small,article button,#skills strong{color:#67ffdf}
+small{text-transform:uppercase;letter-spacing:1.5px;font-size:12px}
+i{background:#67ffdf;box-shadow:0 0 14px #67ffdf;border:0;margin-right:7px;width:8px;height:8px}
+#home{gap:0;grid-template-columns:52% 48%;padding:52px 0}
+h1{font-size:clamp(54px,6.7vw,92px);line-height:1.04}
+h1 span{background:linear-gradient(108deg,#68ffdc,#53caff 55%,#a98aff);color:transparent;background-clip:text}
+p,footer{color:#a8b6cd}
+.secondary{color:#edf6ff;background:#101726;border-color:#35445d}
+.btn:hover,button:hover{transform:translateY(-2px);box-shadow:0 0 22px #4fffd537}
+figure{margin:0 -6%;position:relative;border:none;box-shadow:none;background:radial-gradient(circle,#22347966,transparent 68%)}
+canvas{image-rendering:auto}
+figure button{position:absolute;right:8%;bottom:5%;color:#96aecb;background:#10192a;border:1px solid #35445d;padding:6px 10px;font-size:12px}
+article,dialog,input,textarea{background:#0c1220;color:inherit;border:1px solid #283650;box-shadow:none}
+article .art,article:nth-child(2) .art,article:nth-child(3) .art{--tone:#66ffdc;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--tone) 14%,transparent),transparent 75%),linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:auto,24px 24px,24px 24px;border-bottom:1px solid #283650}
+article:nth-child(2) .art{--tone:#ae8aff}article:nth-child(3) .art{--tone:#63caff}
+.art svg{stroke:var(--tone);fill:#101827;stroke-width:2.5;filter:drop-shadow(0 0 11px color-mix(in srgb,var(--tone) 38%,transparent));width:95px}
+article button{border:none;background:none;box-shadow:none}
+dialog::backdrop{background:#000b}
+@media(max-width:800px){#home{grid-template-columns:1fr;gap:20px}figure{margin:auto;width:100%;max-width:480px}h1{font-size:clamp(42px,12vw,76px)}}
+
+#about{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+#about p{white-space:pre-line;overflow-wrap:anywhere}
+dl{margin:0;background:linear-gradient(120deg,#0e1e2c,#101326);border:1px solid #263851;border-radius:14px;padding:12px 26px}
+dl div{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:15px 0}
+dl div+div{border-top:1px solid #283650}
+dt{color:#67ffdf;font:bold 14px monospace}
+dd{margin:0;text-align:right;overflow-wrap:anywhere}
+h1,.logo{overflow-wrap:anywhere}
+@media(max-width:800px){#about{grid-template-columns:1fr;gap:12px}nav a{font-size:clamp(11px,3.25vw,15px)}}
+
+#projects .grid{display:block}
+#projects article{display:grid;grid-template-columns:34% 1fr;align-items:center}
+#projects .art{height:100%;min-height:185px;border:0}
+#projects article p{max-width:600px}
+@media(max-width:620px){#projects article{display:block}}
+</style>
+<header><a class=logo href=#home><b>&lt;/&gt;</b>Manesh Gowda</a><nav><a href=#home>Home</a><a href=#about>About</a><a href=#projects>Projects</a><a href=#skills>Skills</a><a href=#contact>Contact</a></nav></header>
+<main><section id=home><div><small><i></i> BCA Cybersecurity · 2026</small><h1>Hi, I'm<br><span>Manesh Gowda</span></h1><p>I'm a second-semester BCA Cybersecurity student at Kristu Jayanti University with an interest in ethical hacking.</p><a class=btn href=#projects>View projects</a><a class="btn secondary" href=#contact>Get in touch</a></div>
+<figure><canvas width="960" height="880" aria-label="A rotating knot sculpted from luminous cyan and violet particles"></canvas><button id="motion">Pause</button></figure></section>
+<section id=about><div><h2><b>✦</b> About me</h2><p>What draws me to ethical hacking is the chance to think like an attacker and use that perspective to protect people. I’m curious about how websites keep information private and what makes a login secure.</p></div>
+<dl><div><dt>Studying</dt><dd>BCA Cybersecurity</dd></div><div><dt>University</dt><dd>Kristu Jayanti University</dd></div><div><dt>Semester / year</dt><dd>2nd semester · 2026</dd></div><div><dt>Interests</dt><dd>Ethical hacking</dd></div></dl></section>
+<section id=projects><h2><b>✦</b> My project</h2><div class=grid></div></section>
+<section id=skills><h2><b>✦</b> Skills used on this site</h2><div class=grid><div><strong>Front end</strong>HTML, CSS, JavaScript</div><div><strong>Back end</strong>Node.js, SQL, SQLite</div><div><strong>Graphics</strong>HTML Canvas, animation</div></div></section>
+<section id=contact><div><h2><b>✦</b> Get in touch</h2><p>Have a project idea or a question about my studies? Leave me a message here.</p></div><form><label>Name<input name=name required maxlength=80></label><label>Email<input name=email type=email required maxlength=150></label><label>Message<textarea name=message rows=4 required maxlength=2000></textarea></label><button>Send message</button><output></output></form></section></main><footer>© Manesh Gowda<a href=#home>Back to top</a></footer><dialog><h3></h3><p></p><button>Close</button></dialog>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas').getContext('2d')
+
+const {sin,cos,PI}=Math,points=[],stars=[]
+for(let j=0;j<380;j++){
+ let u=j*2*PI/380,r=2+.81*cos(3*u)
+ for(let k=0;k<32;k++){
+ let v=k*PI/16+.7*sin(3*u),a=r+.51*cos(v)
+ points.push([a*cos(2*u),a*sin(2*u),1.03*sin(3*u)+.51*sin(v),k])
+ }}
+for(let i=0;i<175;i++)stars.push([Math.random()*960,Math.random()*880,Math.random()*3])
+let t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=0
+function draw(){
+ c.clearRect(0,0,960,880)
+ c.globalCompositeOperation='lighter'
+ c.fillStyle='#7abaff88'
+ for(let [x,y,s] of stars)c.fillRect(x,y,s,s)
+ c.strokeStyle='#66cdff28';c.lineWidth=1
+ for(let r of [387,399]){c.beginPath();c.arc(480,440,r,0,PI*2);c.stroke()}
+ for(let i=0;i<120;i++){let a=i*PI/60;c.beginPath();c.moveTo(480+405*cos(a),440+405*sin(a));c.lineTo(480+411*cos(a),440+411*sin(a));c.stroke()}
+ let A=t+.34,B=.55+.29*sin(t*1.7),sa=sin(A),ca=cos(A),sb=sin(B),cb=cos(B)
+ for(let [x,y,z,k] of points){
+ let X=x*ca-y*sa,Y=x*sa+y*ca,Z=Y*sb+z*cb,f=110+Z*6
+ let px=480+X*f,py=440+(Y*cb-z*sb)*f,s=2.8+Z*.65
+ c.globalAlpha=.59+Z*.14
+ c.fillStyle=px<360?'#48ffde':px<490?'#35dafa':px<610?'#649aff':'#af73ff'
+ c.fillRect(px,py,s,s)
+ if(k%3===0){c.globalAlpha=.048;c.fillRect(px-5,py-5,13,13)}
+ }
+ c.globalAlpha=1
+}
+function frame(now){if(!playing)return;if(now-last>33){t+=Math.min(now-last,60)*.00022;last=now;draw()}requestAnimationFrame(frame)}
+const motion=$('#motion')
+function update(){motion.textContent=playing?'Pause':'Play';if(playing)requestAnimationFrame(frame)}
+motion.onclick=()=>{playing=!playing;update()}
+draw();update()
+let d=$('dialog')
+;[['Student portfolio','A single-page website featuring my BCA Cybersecurity studies, interests and projects.','I used HTML, CSS and JavaScript to build this responsive site. The animated graphic uses HTML Canvas. When the Node.js server is running, the contact form validates messages and stores them in SQLite.','<rect x="6" y="16" width="88" height="68" rx="6"/><path d="M6 32H94M14 24h4m4 0h4m4 0h4M38 47L26 58l12 11M62 47l12 11-12 11M54 43l-8 30" fill="none"/>']].forEach(([title,desc,detail,icon])=>{
+let a=document.createElement('article');a.innerHTML='<div class=art><svg viewBox="0 0 100 100" fill="#fff9e8" stroke="#21213b" stroke-width="4">'+icon+'</svg></div><div><h3>'+title+'</h3><p>'+desc+'</p><button>Project details</button></div>';a.querySelector('button').onclick=()=>{d.children[0].textContent=title;d.children[1].textContent=detail;d.showModal()};$('.grid').append(a)})
+d.lastElementChild.onclick=()=>d.close()
+$('form').onsubmit=async e=>{e.preventDefault();let f=e.target,b=f.querySelector('button'),o=$('output');b.disabled=true;o.value='Saving…';try{let r=await fetch('/contact',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(f))),headers:{'Content-Type':'application/json'}});if(!r.ok)throw Error();o.value='Thanks! Your message was saved.';f.reset()}catch{o.value='Unable to save. Check your details and connection and try again.'}finally{b.disabled=false}}
+</script></html>
