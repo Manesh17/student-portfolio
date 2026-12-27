@@ -1,0 +1,4 @@
+*.sqlite*
+dist/
+.openai/
+.env*
