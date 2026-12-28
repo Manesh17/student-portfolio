@@ -17,7 +17,7 @@ Create a dedicated database and a role with permission to create tables there. S
 
 ## Hosted version
 
-Cloudflare Workers uses build.mjs and a separate D1 binding named DB. The Worker attempts email forwarding through FormSubmit when PORTFOLIO_INBOX is configured as a secret. Saving a message does not guarantee email delivery. Local PostgreSQL is independent of the hosted database.
+Cloudflare Workers uses build.mjs and a separate D1 binding named DB. The Worker attempts email forwarding through Resend. Configure PORTFOLIO_INBOX and a sending-only RESEND_API_KEY as encrypted Worker secrets. The default test sender can only send to the Resend account email. For production configure RESEND_FROM with a sender on a verified domain. Saving a message does not guarantee email delivery. Local PostgreSQL is independent of the hosted database.
 
 ## Customize
 

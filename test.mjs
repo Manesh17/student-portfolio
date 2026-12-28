@@ -18,3 +18,21 @@ test('only valid messages are stored',async()=>{
  assert.deepEqual((await db.messages()).map(r=>r.message),[data.message])
  await db.close()
 })
+test('Resend notifies only the owner after saving, including when delivery fails',async()=>{
+ let saved=0
+ const db={saveMessage:async()=>{saved++}}
+ const send=async (key,relay)=>handle(new Request('https://example.org/contact',{method:'POST',body:JSON.stringify({name:'Student',email:'visitor@example.org',message:'Hello',to:'other@example.org'})}),db,page,'owner@example.org',key,undefined,relay)
+ let request
+ const response=await send('test-only',async(url,options)=>{
+  request={url,body:JSON.parse(options.body),saved}
+  return Response.json({id:'mock'})
+ })
+ assert.equal((await response.json()).notification,'accepted')
+ assert.equal(request.saved,1)
+ assert.equal(request.url,'https://api.resend.com/emails')
+ assert.deepEqual(request.body.to,['owner@example.org'])
+ assert.equal(request.body.reply_to,'visitor@example.org')
+ assert.equal((await (await send('test-only',async()=>new Response(null,{status:429}))).json()).notification,'unconfirmed')
+ assert.equal((await (await send('',null)).json()).notification,'disabled')
+ assert.equal(saved,3)
+})

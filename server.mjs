@@ -13,7 +13,7 @@ if(process.argv.includes('--messages')){
       let body=''
       req.setEncoding('utf8')
       for await(const chunk of req){body+=chunk;if(body.length>20000){res.writeHead(413).end();return}}
-      const page=readFileSync('index.html','utf8').replace('saved and forwarded to me through FormSubmit','saved locally in PostgreSQL')
+      const page=readFileSync('index.html','utf8').replace('saved and may be emailed to me through Resend','saved locally in PostgreSQL')
       const r=await handle(new Request(origin+req.url,{method:req.method,headers:req.headers,body:body||undefined}),db,page)
       res.writeHead(r.status,Object.fromEntries(r.headers)).end(await r.text())
     }catch{res.writeHead(500).end()}
