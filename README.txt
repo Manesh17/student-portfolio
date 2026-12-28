@@ -2,28 +2,23 @@
 
 BCA Cybersecurity, Kristu Jayanti University, second semester, 2026.
 
-This single-page portfolio uses HTML, CSS and JavaScript. An animated Canvas illustration can be paused. A Node.js server handles contact submissions and saves them in SQLite.
+## Run locally with Node.js 24 and npm
 
-## Run locally
+1. Open this folder in a terminal and run `npm ci --ignore-scripts` once.
+2. Run `npm start` and open http://127.0.0.1:3080. Windows users can instead double-click Start.cmd for installation and startup.
+3. Submit a test message. Stop the server with Ctrl+C, then run `npm run messages` to list local messages. Restart with `npm start`.
+4. Run `npm test` for validation and storage tests in an isolated, in-memory PostgreSQL database.
 
-1. Install Node.js 24 and open a terminal in the project folder.
-2. Run `node server.mjs`. No npm packages are required.
-3. Open http://127.0.0.1:3080 in a browser. On Windows, Start.cmd combines steps 2 and 3.
-4. Stop the server with Ctrl+C.
+Local storage defaults to embedded PostgreSQL (PGlite) in .pgdata. Only one process can open that directory at a time. Keep the directory private and back it up with the server stopped. Local submissions do not send email.
 
-Opening index.html directly previews the layout only. The contact form requires the server.
+## Optional standalone PostgreSQL
 
-## Review the project
+Create a dedicated database and a role with permission to create tables there. Set DATABASE_URL in your local environment to a PostgreSQL connection URI for that database before starting the app or listing messages. The app uses node-postgres (pg) when DATABASE_URL is set. It creates the messages table automatically. Never commit credentials. Each database stores its own submissions. Switching connections does not copy rows.
 
-- Use the navigation links, pause the animation and open Project details.
-- Submit a test message using student@example.org. In a second terminal in the same folder, run `node server.mjs --messages` to confirm the saved row. This does not send email.
-- Run `node --test test.mjs` to check the request handler against an isolated in-memory database.
-- Keep portfolio.sqlite private. Git ignores local database files.
+## Hosted version
+
+Cloudflare Workers uses build.mjs and a separate D1 binding named DB. The Worker attempts email forwarding through FormSubmit when PORTFOLIO_INBOX is configured as a secret. Saving a message does not guarantee email delivery. Local PostgreSQL is independent of the hosted database.
 
 ## Customize
 
-Open Edit-profile.html, choose index.html, edit the profile and replace index.html with the downloaded copy. Refresh the website to see the changes.
-
-## Optional hosting
-
-For a Cloudflare Worker, run `node build.mjs` and deploy dist/server/index.js with a D1 database bound as DB. Hosted submissions are separate from local messages. Static hosting alone cannot run the contact API.
+Open Edit-profile.html, select index.html, edit the profile and replace index.html with the downloaded copy. Opening index.html directly previews the design only.

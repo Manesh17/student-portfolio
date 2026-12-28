@@ -2,3 +2,6 @@
 dist/
 .openai/
 .env*
+node_modules/
+.pgdata/
+.pgtest*/

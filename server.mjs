@@ -1,17 +1,23 @@
-import {DatabaseSync} from 'node:sqlite'
 import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
+import {openDatabase} from './postgres.mjs'
 import {handle} from './api.mjs'
-const sql=new DatabaseSync('portfolio.sqlite')
-const db={exec:q=>sql.exec(q),prepare:q=>({bind:(...v)=>({run:()=>sql.prepare(q).run(...v)})})}
+const origin='http://127.0.0.1:3080'
+const db=await openDatabase(process.env.DATABASE_URL)
 if(process.argv.includes('--messages')){
- if(sql.prepare("SELECT name FROM sqlite_master WHERE name='messages'").get())console.table(sql.prepare('SELECT * FROM messages').all())
- else console.log('No messages yet.')
-}else createServer(async(req,res)=>{
- try{
- let body=''
- for await(const chunk of req){body+=chunk;if(body.length>20000){res.writeHead(413).end();return}}
- let r=await handle(new Request('http://localhost'+req.url,{method:req.method,body:body||undefined}),db,readFileSync('index.html'))
- res.writeHead(r.status,Object.fromEntries(r.headers)).end(await r.text())
- }catch{res.writeHead(500).end()}
-}).listen(3080,'127.0.0.1',()=>console.log('Open http://127.0.0.1:3080'))
+  try { console.table(await db.messages()) } finally { await db.close() }
+}else{
+  const server=createServer(async(req,res)=>{
+    try{
+      if(req.headers.host!=='127.0.0.1:3080'){res.writeHead(403).end();return}
+      let body=''
+      req.setEncoding('utf8')
+      for await(const chunk of req){body+=chunk;if(body.length>20000){res.writeHead(413).end();return}}
+      const page=readFileSync('index.html','utf8').replace('saved and forwarded to me through FormSubmit','saved locally in PostgreSQL')
+      const r=await handle(new Request(origin+req.url,{method:req.method,headers:req.headers,body:body||undefined}),db,page)
+      res.writeHead(r.status,Object.fromEntries(r.headers)).end(await r.text())
+    }catch{res.writeHead(500).end()}
+  })
+  server.listen(3080,'127.0.0.1',()=>console.log('Open '+origin))
+  for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>server.close(()=>db.close()))
+}
